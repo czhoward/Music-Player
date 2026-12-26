@@ -146,6 +146,29 @@
             </RelativeLayout>
 
             <RelativeLayout
+                android:id="@+id/settings_saf_folder_holder"
+                style="@style/SettingsHolderTextViewStyle"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content">
+
+                <org.fossify.commons.views.MyTextView
+                    android:id="@+id/settings_saf_folder_label"
+                    style="@style/SettingsTextLabelStyle"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:text="@string/saf_folder" />
+
+                <org.fossify.commons.views.MyTextView
+                    android:id="@+id/settings_saf_folder"
+                    style="@style/SettingsTextValueStyle"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_below="@+id/settings_saf_folder_label"
+                    tools:text="@string/not_selected" />
+
+            </RelativeLayout>
+
+            <RelativeLayout
                 android:id="@+id/settings_manage_shown_tabs_holder"
                 style="@style/SettingsHolderTextViewOneLinerStyle"
                 android:layout_width="match_parent"

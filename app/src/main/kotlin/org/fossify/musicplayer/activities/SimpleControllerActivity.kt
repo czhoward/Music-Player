@@ -2,9 +2,11 @@ package org.fossify.musicplayer.activities
 
 import android.content.ContentUris
 import android.content.Intent
+import android.net.Uri
 import android.os.Bundle
 import android.provider.MediaStore
 import androidx.core.os.bundleOf
+import androidx.documentfile.provider.DocumentFile
 import androidx.lifecycle.lifecycleScope
 import androidx.media3.common.Player
 import androidx.media3.session.MediaController
@@ -121,6 +123,9 @@ abstract class SimpleControllerActivity : SimpleActivity(), Player.Listener {
                 try {
                     audioHelper.deleteTracks(tracks)
                     audioHelper.removeInvalidAlbumsArtists()
+                    tracks.filter { it.flags and org.fossify.musicplayer.helpers.FLAG_SAF_CACHE != 0 }.forEach {
+                        DocumentFile.fromSingleUri(this@SimpleControllerActivity, Uri.parse(it.path))?.delete()
+                    }
                 } catch (ignored: Exception) {
                 }
             }
@@ -133,7 +138,7 @@ abstract class SimpleControllerActivity : SimpleActivity(), Player.Listener {
                         deleteSDK30Uris(uris) { success ->
                             lifecycleScope.launch {
                                 if (success) {
-                                    removeQueueItems(tracksToDelete)
+                                    removeQueueItems(tracks)
                                     EventBus.getDefault().post(Events.RefreshFragments())
                                     callback()
                                 } else {
@@ -141,6 +146,10 @@ abstract class SimpleControllerActivity : SimpleActivity(), Player.Listener {
                                 }
                             }
                         }
+                    } else {
+                        removeQueueItems(tracks)
+                        EventBus.getDefault().post(Events.RefreshFragments())
+                        callback()
                     }
                 }
             }

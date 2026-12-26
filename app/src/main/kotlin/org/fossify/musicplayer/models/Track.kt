@@ -98,10 +98,10 @@ data class Track(
         }
     }
 
-    fun getUri(): Uri = if (mediaStoreId == 0L || flags and FLAG_MANUAL_CACHE != 0) {
-        Uri.fromFile(File(path))
-    } else {
-        ContentUris.withAppendedId(MediaStore.Audio.Media.EXTERNAL_CONTENT_URI, mediaStoreId)
+    fun getUri(): Uri = when {
+        flags and FLAG_SAF_CACHE != 0 && path.startsWith("content://") -> Uri.parse(path)
+        mediaStoreId == 0L -> Uri.fromFile(File(path))
+        else -> ContentUris.withAppendedId(MediaStore.Audio.Media.EXTERNAL_CONTENT_URI, mediaStoreId)
     }
 
     fun isCurrent() = flags and FLAG_IS_CURRENT != 0

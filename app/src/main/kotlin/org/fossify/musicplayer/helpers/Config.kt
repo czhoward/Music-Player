@@ -122,6 +122,10 @@ class Config(context: Context) : BaseConfig(context) {
         get() = prefs.getStringSet(EXCLUDED_FOLDERS, HashSet())!!
         set(excludedFolders) = prefs.edit().remove(EXCLUDED_FOLDERS).putStringSet(EXCLUDED_FOLDERS, excludedFolders).apply()
 
+    var safFolderUri: String
+        get() = prefs.getString(SAF_FOLDER_URI, "")!!
+        set(uri) = prefs.edit().putString(SAF_FOLDER_URI, uri).apply()
+
     fun addExcludedFolder(path: String) {
         addExcludedFolders(HashSet(listOf(path)))
     }

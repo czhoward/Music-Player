@@ -14,7 +14,7 @@ import org.fossify.commons.extensions.rescanPaths
 import org.fossify.commons.extensions.sharePathsIntent
 import org.fossify.musicplayer.BuildConfig
 import org.fossify.musicplayer.dialogs.SelectPlaylistDialog
-import org.fossify.musicplayer.helpers.FLAG_MANUAL_CACHE
+import org.fossify.musicplayer.helpers.FLAG_SAF_CACHE
 import org.fossify.musicplayer.helpers.RoomHelper
 import org.fossify.musicplayer.models.Track
 import kotlin.coroutines.resume
@@ -38,20 +38,23 @@ fun BaseSimpleActivity.addTracksToPlaylist(tracks: List<Track>, callback: () -> 
 }
 
 fun Activity.maybeRescanTrackPaths(tracks: List<Track>, callback: (tracks: List<Track>) -> Unit) {
-    val tracksWithoutId = tracks.filter { it.mediaStoreId == 0L || (it.flags and FLAG_MANUAL_CACHE != 0) }
+    val mediaStoreTracks = tracks.filter { it.flags and FLAG_SAF_CACHE == 0 }
+    val tracksWithoutId = mediaStoreTracks.filter {
+        it.mediaStoreId == 0L
+    }
     if (tracksWithoutId.isNotEmpty()) {
         val pathsToRescan = tracksWithoutId.map { it.path }
         rescanPaths(pathsToRescan) {
-            for (track in tracks) {
-                if (track.mediaStoreId == 0L || (track.flags and FLAG_MANUAL_CACHE != 0)) {
+            for (track in mediaStoreTracks) {
+                if (track.mediaStoreId == 0L) {
                     track.mediaStoreId = getMediaStoreIdFromPath(track.path)
                 }
             }
 
-            callback(tracks)
+            callback(mediaStoreTracks)
         }
     } else {
-        callback(tracks)
+        callback(mediaStoreTracks)
     }
 }
 

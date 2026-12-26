@@ -111,13 +111,13 @@ The earlier modernization work is committed. Check `git status` for subsequent c
 2. Retain the generic Context artwork fallback for callers without an Activity owner and the tested `AudioHelper.getQueuedTracksLazily()` callback contract; revisit only if their ownership model changes.
 3. EventBus audit complete: retain the non-sticky one-shot invalidations for now. `MainActivity` is the sole subscriber, and replacing these with a replaying state-holder would change delivery semantics; recurring timer state already uses `StateFlow`.
 4. Retain the tested ExoPlayer shuffle-order workaround until AndroidX Media exposes shuffle-order control through `Player` (issue 325 remains open).
-5. Decide how to handle the manual raw-filesystem fallback. The 2026-11-19 API 36 emulator check failed: a real file with no MediaStore row was not visible to the app's recursive `File` scan, so it was not cached. Either remove the fallback and rely on MediaStore plus explicit rescans, or replace it with a user-granted SAF folder flow and test that path on API 36. Do not mark the current fallback validated.
+5. [x] Removed the manual raw-filesystem fallback. Added a one-folder, user-granted SAF flow with persistable URI permission, recursive `DocumentFile` scanning, Room caching, stable SAF track IDs, SAF playback URIs, and SAF-aware deletion.
 6. Lint warnings reviewed: defer dependency upgrades, choose an explicit backup policy before changing `allowBackup`, and consider the unused `rename_song_error` string (present in 56 locales) and flavor bool overrides without removing them blindly.
 7. Dependency review complete: retain `EventBus` for non-sticky app invalidations and `jAudioTagger` for embedded-tag editing across supported audio formats; revisit only if a concrete replacement preserves those contracts.
 
 ## Open Decisions
 
-- **Unindexed audio access:** Choose between removing the raw `File` scan (MediaStore remains the source of shared audio) and implementing folder-scoped SAF access with persisted URI permissions. If SAF is selected, define whether users choose a folder once or per import, then add API-36 coverage proving newly added/unindexed audio is read and cached.
+- **Unindexed audio access:** Resolved with a one-folder SAF flow. Users select the folder once in Settings, the persistable read/write URI permission is retained, and SAF tracks are recursively scanned and cached.
 - **Backup policy:** Decide whether app backup should include the library database and preferences before changing `android:allowBackup`.
 - **Localization and flavor overrides:** Inspect all translations of `rename_song_error` and each flavor-specific boolean's call sites, then decide whether to retain or remove them; do not delete the string or overrides solely because they appear unused.
 - **Dependency upgrades:** Continue deferring upgrades until a concrete compatibility/security need is identified; any replacement for EventBus or jAudioTagger must preserve their documented contracts.

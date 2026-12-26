@@ -62,6 +62,7 @@ const val WAS_ALL_TRACKS_PLAYLIST_CREATED = "was_all_tracks_playlist_created"
 const val TRACKS_REMOVED_FROM_ALL_TRACKS_PLAYLIST = "tracks_removed_from_all_tracks_playlist"
 const val LAST_EXPORT_PATH = "last_export_path"
 const val EXCLUDED_FOLDERS = "excluded_folders"
+const val SAF_FOLDER_URI = "saf_folder_uri"
 const val SORT_PLAYLIST_PREFIX = "sort_playlist_"
 
 const val SEEK_INTERVAL_MS = 10000L
@@ -80,8 +81,8 @@ const val TAB_TRACKS = 16
 const val TAB_GENRES = 32
 const val ACTIVITY_PLAYLIST_FOLDER = 64
 
-const val FLAG_MANUAL_CACHE = 1
 const val FLAG_IS_CURRENT = 2
+const val FLAG_SAF_CACHE = 4
 
 const val ALL_TABS_MASK = TAB_PLAYLISTS or TAB_FOLDERS or TAB_ARTISTS or TAB_ALBUMS or TAB_TRACKS
 

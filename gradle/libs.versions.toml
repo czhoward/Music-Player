@@ -12,6 +12,7 @@ detektCompose = "0.4.28"
 androidx-constraintlayout = "2.2.1"
 androidx-swiperefreshlayout = "1.2.0"
 androidx-lifecycleprocess = "2.10.0"
+androidx-documentfile = "1.1.0"
 #Eventbus
 eventbus = "3.3.1"
 #Room
@@ -37,6 +38,7 @@ app-build-kotlinJVMTarget = "17"
 [libraries]
 #AndroidX
 androidx-constraintlayout = { module = "androidx.constraintlayout:constraintlayout", version.ref = "androidx-constraintlayout" }
+androidx-documentfile = { module = "androidx.documentfile:documentfile", version.ref = "androidx-documentfile" }
 androidx-lifecycle-process = { module = "androidx.lifecycle:lifecycle-process", version.ref = "androidx-lifecycleprocess" }
 androidx-lifecycle-runtime-ktx = { module = "androidx.lifecycle:lifecycle-runtime-ktx", version.ref = "androidx-lifecycleprocess" }
 androidx-media = { module = "androidx.media:media", version.ref = "media" }
