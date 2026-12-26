@@ -8,6 +8,7 @@ The current scope is broader than bug fixes alone. A support-floor change is acc
 
 ## What Has Already Been Done
 
+- Implemented an explicit backup policy: cloud backup is disabled, device-to-device transfer includes shared preferences and the Room database, SAF permissions use a separate excluded preference file, and stale SAF grants are cleared before scanning.
 - Added a real fallback notification for the `MediaSessionService` foreground-service start-not-allowed case instead of leaving the previous TODO path.
 - Centralized notification construction in `NotificationHelper` so the permission, scanner, and fallback notifications share one builder path.
 - Removed the custom Room query executor from `SongsDatabase` and deleted the now-unused `MyExecutor` singleton.
@@ -112,13 +113,13 @@ The earlier modernization work is committed. Check `git status` for subsequent c
 3. EventBus audit complete: retain the non-sticky one-shot invalidations for now. `MainActivity` is the sole subscriber, and replacing these with a replaying state-holder would change delivery semantics; recurring timer state already uses `StateFlow`.
 4. Retain the tested ExoPlayer shuffle-order workaround until AndroidX Media exposes shuffle-order control through `Player` (issue 325 remains open).
 5. [x] Removed the manual raw-filesystem fallback. Added a one-folder, user-granted SAF flow with persistable URI permission, recursive `DocumentFile` scanning, Room caching, stable SAF track IDs, SAF playback URIs, and SAF-aware deletion.
-6. Lint warnings reviewed: defer dependency upgrades, choose an explicit backup policy before changing `allowBackup`, and consider the unused `rename_song_error` string (present in 56 locales) and flavor bool overrides without removing them blindly.
+6. [x] Lint warnings reviewed: dependency upgrades remain deferred, and an explicit backup policy was implemented. The unused `rename_song_error` string and flavor boolean overrides remain for a later localization/flavor audit rather than being removed blindly.
 7. Dependency review complete: retain `EventBus` for non-sticky app invalidations and `jAudioTagger` for embedded-tag editing across supported audio formats; revisit only if a concrete replacement preserves those contracts.
 
 ## Open Decisions
 
 - **Unindexed audio access:** Resolved with a one-folder SAF flow. Users select the folder once in Settings, the persistable read/write URI permission is retained, and SAF tracks are recursively scanned and cached.
-- **Backup policy:** Decide whether app backup should include the library database and preferences before changing `android:allowBackup`.
+- **Backup policy:** Resolved. Cloud backup is disabled; device-to-device transfer includes shared preferences and the Room library database. The SAF URI preference uses a separate shared-preferences file and is excluded from both modern and legacy backup rules.
 - **Localization and flavor overrides:** Inspect all translations of `rename_song_error` and each flavor-specific boolean's call sites, then decide whether to retain or remove them; do not delete the string or overrides solely because they appear unused.
 - **Dependency upgrades:** Continue deferring upgrades until a concrete compatibility/security need is identified; any replacement for EventBus or jAudioTagger must preserve their documented contracts.
 - Artwork fallback, queue callback contract, EventBus invalidations, and the ExoPlayer shuffle-order workaround remain deliberate retain-until-triggered decisions; revisit only if their ownership model or the upstream public API changes.
@@ -186,6 +187,10 @@ The earlier modernization work is committed. Check `git status` for subsequent c
 ### P2: Simplify App Behavior
 
 - [x] Remove or isolate storage and permission compatibility that is no longer needed after the support-floor decision.
+- [x] Define explicit backup rules: keep `allowBackup=true`, disable cloud backup, enable device-to-device transfer, include shared preferences and the Room database, and exclude the SAF grant preference.
+- [x] Store the SAF tree URI in `saf_access` shared preferences instead of the general app preferences so modern and legacy backup rules can exclude it.
+- [x] Validate SAF persisted read grants before each SAF scan; clear stale URI state and rely on the startup MediaStore/SAF rescan if the grant was not restored.
+- [ ] Device-smoke-test backup/restore behavior and verify that cloud backup stays excluded, device transfer restores settings/database, stale SAF grants are cleared, and a MediaStore/SAF rescan repairs derived state.
 - [x] Review the manifest for obsolete permissions, exported declarations, and legacy compatibility flags.
 - [x] Consolidate shared category-row title, selection, and quantity-label binding in the base music adapter.
 - [x] Consolidate category-adapter deletion confirmation, IO lookup, and selected-row removal.
@@ -203,6 +208,8 @@ The earlier modernization work is committed. Check `git status` for subsequent c
 
 - `app/build.gradle.kts`
 - `app/src/main/AndroidManifest.xml`
+- `app/src/main/res/xml/backup_rules.xml`
+- `app/src/main/res/xml/data_extraction_rules.xml`
 - `app/src/main/kotlin/org/fossify/musicplayer/App.kt`
 - `app/src/main/kotlin/org/fossify/musicplayer/helpers/NotificationHelper.kt`
 - `app/src/main/kotlin/org/fossify/musicplayer/playback/PlaybackService.kt`

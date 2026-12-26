@@ -148,7 +148,16 @@ class SimpleMediaScanner(private val context: Application) {
             return
         }
 
-        val folder = DocumentFile.fromTreeUri(context, Uri.parse(folderUri)) ?: return
+        val uri = Uri.parse(folderUri)
+        val hasPersistedReadGrant = context.contentResolver.persistedUriPermissions.any {
+            it.uri == uri && it.isReadPermission
+        }
+        if (!hasPersistedReadGrant) {
+            config.safFolderUri = ""
+            return
+        }
+
+        val folder = DocumentFile.fromTreeUri(context, uri) ?: return
         val tracks = arrayListOf<Track>()
         findSafAudioFiles(folder, tracks)
         if (tracks.isEmpty()) {

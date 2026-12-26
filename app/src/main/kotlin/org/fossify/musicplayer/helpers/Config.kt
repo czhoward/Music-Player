@@ -1,10 +1,16 @@
 package org.fossify.musicplayer.helpers
 
 import android.content.Context
+import android.content.SharedPreferences
 import org.fossify.commons.helpers.BaseConfig
 
 class Config(context: Context) : BaseConfig(context) {
+    private val safPrefs: SharedPreferences =
+        context.getSharedPreferences(SAF_PREFS_FILE, Context.MODE_PRIVATE)
+
     companion object {
+        private const val SAF_PREFS_FILE = "saf_access"
+
         fun newInstance(context: Context) = Config(context)
     }
 
@@ -123,8 +129,8 @@ class Config(context: Context) : BaseConfig(context) {
         set(excludedFolders) = prefs.edit().remove(EXCLUDED_FOLDERS).putStringSet(EXCLUDED_FOLDERS, excludedFolders).apply()
 
     var safFolderUri: String
-        get() = prefs.getString(SAF_FOLDER_URI, "")!!
-        set(uri) = prefs.edit().putString(SAF_FOLDER_URI, uri).apply()
+        get() = safPrefs.getString(SAF_FOLDER_URI, "")!!
+        set(uri) = safPrefs.edit().putString(SAF_FOLDER_URI, uri).apply()
 
     fun addExcludedFolder(path: String) {
         addExcludedFolders(HashSet(listOf(path)))
