@@ -3,7 +3,6 @@
     <string name="app_launcher_name">Hudobný prehrávač</string>
     <string name="playlist_empty">Vás playlist je prázdny</string>
     <string name="rename_song">Premenovať pesničku</string>
-    <string name="rename_song_error">Počas premenúvania došlo k chybe</string>
     <string name="rename_song_empty">Prosím vyplňte všetky polia</string>
     <string name="repeat_off">Opakovanie vypnuté</string>
     <string name="repeat_song">Opakovať súčasnú pesničku</string>

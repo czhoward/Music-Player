@@ -3,7 +3,6 @@
     <string name="app_launcher_name">Reproductor de música</string>
     <string name="playlist_empty">Tu lista de reproducción está vacía</string>
     <string name="rename_song">Cambiar el nombre de la canción</string>
-    <string name="rename_song_error">Se ha producido un error durante el cambio de nombre</string>
     <string name="rename_song_empty">Por favor, rellena todos los campos</string>
     <string name="repeat_off">Repetición desactivada</string>
     <string name="repeat_song">Repetir la canción actual</string>

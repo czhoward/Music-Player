@@ -3,7 +3,6 @@
     <string name="app_launcher_name">Musiqi Çalar</string>
     <string name="playlist_empty">Oynatma siyahısı boşdur</string>
     <string name="rename_song">Yenidən adlandır</string>
-    <string name="rename_song_error">Yenidən adlandırarkən xəta baş verdi</string>
     <string name="rename_song_empty">Xahiş olunur bütün yerləri doldurun</string>
     <string name="repeat_song">Hazırki musiqini təkrarla</string>
     <string name="repeat_playlist">Repeat playlist</string>

@@ -3,7 +3,6 @@
     <string name="app_launcher_name">Musikafspiller</string>
     <string name="playlist_empty">Din playliste er tom</string>
     <string name="rename_song">Omdøb sang</string>
-    <string name="rename_song_error">En fejl opstod under omdøbningen</string>
     <string name="rename_song_empty">Udfyld alle felter</string>
     <string name="repeat_off">Gentag fra</string>
     <string name="repeat_song">Gentag nuværende sang</string>

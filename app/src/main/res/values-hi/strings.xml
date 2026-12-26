@@ -17,7 +17,6 @@
     <string name="app_launcher_name">म्यूजिक प्लेयर</string>
     <string name="playlist_empty">आपकी प्लेलिस्ट खाली है</string>
     <string name="rename_song">गीत का नाम बदलें</string>
-    <string name="rename_song_error">नाम बदलने के दौरान एक त्रुटि उत्पन्न हुई</string>
     <string name="rename_song_empty">कृपया सभी स्थानों को भरें</string>
     <string name="repeat_off">दोहराएँ बंद</string>
     <string name="repeat_song">वर्तमान गीत दोहराएँ</string>

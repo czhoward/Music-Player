@@ -3,7 +3,6 @@
     <string name="app_launcher_name">Musiikkisoitin</string>
     <string name="playlist_empty">Soittolistasi on tyhjä</string>
     <string name="rename_song">Nimeä kappale uudelleen</string>
-    <string name="rename_song_error">Uudelleen nimeämisen aikana tapahtui virhe</string>
     <string name="rename_song_empty">Täytä kaikki kentät</string>
     <string name="repeat_off">Toista pois päältä</string>
     <string name="repeat_song">Toista nykyinen kappale</string>

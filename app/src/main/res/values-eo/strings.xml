@@ -23,7 +23,6 @@
     </plurals>
     <string name="playlist_empty">Via ludlisto malplenas</string>
     <string name="rename_song">Renomi kanton</string>
-    <string name="rename_song_error">Okazis eraro dum la renomado</string>
     <string name="rename_song_empty">Bonvolu plenigi ĉiun kampojn</string>
     <string name="repeat_off">Ripetado malŝaltita</string>
     <string name="repeat_song">Ripeti nunan kanton</string>

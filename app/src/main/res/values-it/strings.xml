@@ -3,7 +3,6 @@
     <string name="app_launcher_name">Lettore musicale</string>
     <string name="playlist_empty">La scaletta è vuota</string>
     <string name="rename_song">Rinomina brano</string>
-    <string name="rename_song_error">Si è verificato un errore durante la ridenominazione</string>
     <string name="rename_song_empty">Completare tutti i campi</string>
     <string name="repeat_off">Ripetizione disattivata</string>
     <string name="repeat_song">Ripeti il brano attuale</string>

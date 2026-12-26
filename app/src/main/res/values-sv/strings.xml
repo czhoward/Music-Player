@@ -3,7 +3,6 @@
     <string name="app_launcher_name">Musikspelare</string>
     <string name="playlist_empty">Din spellista är tom</string>
     <string name="rename_song">Byt namn på låt</string>
-    <string name="rename_song_error">Ett fel uppstod under namnbytet</string>
     <string name="rename_song_empty">Du måste fylla i alla fält</string>
     <string name="repeat_off">Repetera av</string>
     <string name="repeat_song">Repetera nuvarande låt</string>

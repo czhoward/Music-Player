@@ -3,7 +3,6 @@
     <string name="app_launcher_name">Pemain Muzik</string>
     <string name="playlist_empty">Senarai main anda kosong</string>
     <string name="rename_song">Namakan semula lagu</string>
-    <string name="rename_song_error">Ralat berlaku semasa proses penamaan</string>
     <string name="rename_song_empty">Sila isi semua bidang</string>
     <string name="repeat_song">Ulangi lagu semasa</string>
     <string name="repeat_playlist">Repeat playlist</string>

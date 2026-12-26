@@ -3,7 +3,6 @@
     <string name="app_launcher_name">Музикален плейър</string>
     <string name="playlist_empty">Списъкът с музика е празен</string>
     <string name="rename_song">Преименуване на песен</string>
-    <string name="rename_song_error">Възникна грешка по време на преименуването</string>
     <string name="rename_song_empty">Моля, попълнете всички полета</string>
     <string name="repeat_off">Изключено повтаряне</string>
     <string name="repeat_song">Повтаряне на текущата песен</string>

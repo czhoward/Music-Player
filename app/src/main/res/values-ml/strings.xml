@@ -4,7 +4,6 @@
     <string name="playlist_empty">നിങ്ങളുടെ പ്ലേലിസ്റ്റ് ശൂന്യമാണ്</string>
     <string name="rename_song_empty">എല്ലാ ഫീൽഡുകളും പൂരിപ്പിക്കുക</string>
     <string name="rename_song">പാട്ടിന്റെ പേര് മാറ്റുക</string>
-    <string name="rename_song_error">പേരുമാറ്റുന്നതിനിടയിൽ ഒരു പിശക് സംഭവിച്ചു</string>
     <string name="repeat_off">ആവർത്തനം നിർത്തുക</string>
     <string name="repeat_song">നിലവിലെ ഗാനം ആവർത്തിക്കുക</string>
     <string name="repeat_playlist">എല്ലാം ആവർത്തിക്കുക</string>

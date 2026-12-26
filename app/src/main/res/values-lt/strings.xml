@@ -3,7 +3,6 @@
     <string name="app_launcher_name">Muzikos grotuvas</string>
     <string name="playlist_empty">Jūsų grojaraštis tuščias</string>
     <string name="rename_song">Pervardinti dainą</string>
-    <string name="rename_song_error">Įvyko klaida pervardinant</string>
     <string name="rename_song_empty">Prašome užpildyti visus laukelius</string>
     <string name="repeat_off">Pakartokite išjungti</string>
     <string name="repeat_song">Pakartoti dabartinę dainą</string>

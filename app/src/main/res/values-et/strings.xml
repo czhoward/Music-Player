@@ -3,7 +3,6 @@
     <string name="app_launcher_name">Muusikamängija</string>
     <string name="playlist_empty">Sinu esitusloend on tühi</string>
     <string name="rename_song">Muuda loo nime</string>
-    <string name="rename_song_error">Nime muutmisel tekkis viga</string>
     <string name="rename_song_empty">Palun täida kõik väljad</string>
     <string name="repeat_off">Eemalda kordus</string>
     <string name="repeat_song">Korda praegust lugu</string>

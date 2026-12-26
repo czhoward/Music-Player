@@ -3,7 +3,6 @@
     <string name="app_launcher_name">音乐播放器</string>
     <string name="playlist_empty">您的播放列表为空</string>
     <string name="rename_song">重命名歌曲</string>
-    <string name="rename_song_error">重命名过程中发生错误</string>
     <string name="rename_song_empty">请填写全部字段</string>
     <string name="repeat_off">已禁用重复播放</string>
     <string name="repeat_song">重复当前歌曲</string>

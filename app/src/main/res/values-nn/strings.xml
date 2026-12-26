@@ -3,7 +3,6 @@
     <string name="app_launcher_name">Ljodavspelar</string>
     <string name="playlist_empty">Spelelista di er tom</string>
     <string name="rename_song">Døyp om låta</string>
-    <string name="rename_song_error">Kunne ikkje døypa om låta</string>
     <string name="rename_song_empty">Fyll ut alle områda</string>
     <string name="repeat_off">Gjentek ikkje</string>
     <string name="repeat_song">Gjentak noverande låt</string>

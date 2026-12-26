@@ -3,7 +3,6 @@
     <string name="app_launcher_name">Muzică</string>
     <string name="playlist_empty">Lista dvs. de redare este goală</string>
     <string name="rename_song">Redenumiți melodia</string>
-    <string name="rename_song_error">A apărut o eroare în timpul redenumirii</string>
     <string name="rename_song_empty">Vă rugăm să completați toate câmpurile</string>
     <string name="repeat_off">Repetare oprită</string>
     <string name="repeat_song">Repetați melodia curentă</string>

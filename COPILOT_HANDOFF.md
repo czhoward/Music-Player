@@ -113,14 +113,14 @@ The earlier modernization work is committed. Check `git status` for subsequent c
 3. EventBus audit complete: retain the non-sticky one-shot invalidations for now. `MainActivity` is the sole subscriber, and replacing these with a replaying state-holder would change delivery semantics; recurring timer state already uses `StateFlow`.
 4. Retain the tested ExoPlayer shuffle-order workaround until AndroidX Media exposes shuffle-order control through `Player` (issue 325 remains open).
 5. [x] Removed the manual raw-filesystem fallback. Added a one-folder, user-granted SAF flow with persistable URI permission, recursive `DocumentFile` scanning, Room caching, stable SAF track IDs, SAF playback URIs, and SAF-aware deletion.
-6. [x] Lint warnings reviewed: dependency upgrades remain deferred, and an explicit backup policy was implemented. The unused `rename_song_error` string and flavor boolean overrides remain for a later localization/flavor audit rather than being removed blindly.
+6. [x] Lint warnings and the localization/flavor audit were reviewed. Removed all 56 unused `rename_song_error` translations and the orphan `show_donate_in_about` flavor override. Retained `hide_google_relations` and `pretend_thank_you_installed`: the former is used directly by the app, and the latter is read by Fossify Commons.
 7. Dependency review complete: retain `EventBus` for non-sticky app invalidations and `jAudioTagger` for embedded-tag editing across supported audio formats; revisit only if a concrete replacement preserves those contracts.
 
 ## Open Decisions
 
 - **Unindexed audio access:** Resolved with a one-folder SAF flow. Users select the folder once in Settings, the persistable read/write URI permission is retained, and SAF tracks are recursively scanned and cached.
 - **Backup policy:** Resolved. Cloud backup is disabled; device-to-device transfer includes shared preferences and the Room library database. The SAF URI preference uses a separate shared-preferences file and is excluded from both modern and legacy backup rules.
-- **Localization and flavor overrides:** Inspect all translations of `rename_song_error` and each flavor-specific boolean's call sites, then decide whether to retain or remove them; do not delete the string or overrides solely because they appear unused.
+- **Localization and flavor overrides:** Resolved. `rename_song_error` and all 56 locale entries were removed because no call site exists. `show_donate_in_about` was removed because it is neither referenced by app code nor by the current Commons dependency. `hide_google_relations` remains because app menus/About content read it. `pretend_thank_you_installed` remains because Fossify Commons reads it.
 - **Dependency upgrades:** Continue deferring upgrades until a concrete compatibility/security need is identified; any replacement for EventBus or jAudioTagger must preserve their documented contracts.
 - Artwork fallback, queue callback contract, EventBus invalidations, and the ExoPlayer shuffle-order workaround remain deliberate retain-until-triggered decisions; revisit only if their ownership model or the upstream public API changes.
 
@@ -186,6 +186,7 @@ The earlier modernization work is committed. Check `git status` for subsequent c
 
 ### P2: Simplify App Behavior
 
+- [x] Audited localization and flavor resource overrides; removed unused `rename_song_error` and `show_donate_in_about`, while retaining the app/Commons-supported Google-relations and thank-you overrides.
 - [x] Remove or isolate storage and permission compatibility that is no longer needed after the support-floor decision.
 - [x] Define explicit backup rules: keep `allowBackup=true`, disable cloud backup, enable device-to-device transfer, include shared preferences and the Room database, and exclude the SAF grant preference.
 - [x] Store the SAF tree URI in `saf_access` shared preferences instead of the general app preferences so modern and legacy backup rules can exclude it.

@@ -3,7 +3,6 @@
     <string name="app_launcher_name">Seinnteoir Ceoil</string>
     <string name="playlist_empty">Tá do sheinnliosta folamh</string>
     <string name="rename_song">Amhráin a athainmniú</string>
-    <string name="rename_song_error">Tharla earráid le linn an athainmnithe</string>
     <string name="rename_song_empty">Líon isteach gach réimse le do thoil</string>
     <string name="stop_playback_after_current_song">Stop athsheinm tar éis an amhráin reatha</string>
     <string name="enable_shuffle">Cumasaigh suaitheadh</string>

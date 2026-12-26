@@ -3,7 +3,6 @@
     <string name="app_launcher_name">Musikkspiller</string>
     <string name="playlist_empty">Spillelisten din er tom</string>
     <string name="rename_song">Gi sporet nytt navn</string>
-    <string name="rename_song_error">Det oppsto en feil under endringen av navn</string>
     <string name="rename_song_empty">Fyll inn alle felter</string>
     <string name="repeat_off">Gjentagelse av</string>
     <string name="repeat_song">Gjenta nåværende spor</string>

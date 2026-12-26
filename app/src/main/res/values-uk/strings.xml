@@ -3,7 +3,6 @@
     <string name="app_launcher_name">Музичний Програвач</string>
     <string name="playlist_empty">Ваш список відтворення порожній</string>
     <string name="rename_song">Перейменувати пісню</string>
-    <string name="rename_song_error">Під час перейменування сталася помилка</string>
     <string name="rename_song_empty">Будь ласка, заповніть всі поля</string>
     <string name="repeat_off">Повтор вимкнено</string>
     <string name="repeat_song">Повторювати поточну пісню</string>

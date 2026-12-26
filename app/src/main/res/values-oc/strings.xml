@@ -46,7 +46,6 @@
     <string name="app_launcher_name">Lector àudio</string>
     <string name="playback_speed">Velocitat de lectura</string>
     <string name="add_folder_to_playlist">Apondre un dossièr a la lista de lectura</string>
-    <string name="rename_song_error">Una error s\'es produsida pendent lo cambiament de nom</string>
     <string name="rename_song_empty">Mercés d\'emplenar totes los camps</string>
     <string name="shuffle_enabled">Lectura aleatòria activada</string>
     <string name="shuffle_disabled">Lectura aleatòria desactivada</string>

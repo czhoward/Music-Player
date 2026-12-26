@@ -3,7 +3,6 @@
     <string name="app_launcher_name">Trình phát nhạc</string>
     <string name="playlist_empty">Danh sách phát của bạn trống</string>
     <string name="rename_song">Đổi tên bài hát</string>
-    <string name="rename_song_error">Đã xảy ra lỗi trong quá trình đổi tên</string>
     <string name="rename_song_empty">Vui lòng điền vào tất cả các khung</string>
     <string name="repeat_off">Lặp lại tắt</string>
     <string name="repeat_song">Lặp lại bài hát hiện tại</string>

@@ -3,7 +3,6 @@
     <string name="app_launcher_name">Музычны прайгравальнік</string>
     <string name="playlist_empty">Спіс прайгравання пусты</string>
     <string name="rename_song">Перайменаваць кампазіцыю</string>
-    <string name="rename_song_error">Адбылася памылка падчас перайменавання</string>
     <string name="rename_song_empty">Запоўніце ўсе палі</string>
     <string name="repeat_off">Паўтор адключаны</string>
     <string name="repeat_song">Паўтараць бягучую кампазіцыю</string>

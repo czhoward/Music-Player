@@ -3,7 +3,6 @@
     <string name="app_launcher_name">Muziek</string>
     <string name="playlist_empty">Afspeellijst is leeg</string>
     <string name="rename_song">Nummer hernoemen</string>
-    <string name="rename_song_error">Naam kon niet worden gewijzigd</string>
     <string name="rename_song_empty">Vul alle velden in</string>
     <string name="repeat_off">Niet herhalen</string>
     <string name="repeat_song">Nummer herhalen</string>

@@ -3,7 +3,6 @@
     <string name="app_launcher_name">Player glazbe</string>
     <string name="playlist_empty">Tvoj popis pjesama je prazan</string>
     <string name="rename_song">Preimenuj pjesmu</string>
-    <string name="rename_song_error">Dogodila se greška tijekom preimenovanja</string>
     <string name="rename_song_empty">Ispuni sva polja</string>
     <string name="repeat_off">Ponavljanje je isključeno</string>
     <string name="repeat_song">Ponovi aktualnu pjesmu</string>

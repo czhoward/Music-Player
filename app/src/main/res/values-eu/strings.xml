@@ -3,7 +3,6 @@
     <string name="app_launcher_name">Musika erreproduzitzailea</string>
     <string name="playlist_empty">Zure erreprodukzio-zerrenda hutsik dago</string>
     <string name="rename_song">Berrizendatu abestia</string>
-    <string name="rename_song_error">Errore bat gertatu da berrizendatzerakoan</string>
     <string name="rename_song_empty">Mesedez, bete itzazu eremu guztiak</string>
     <string name="repeat_off">Ez errepikatu</string>
     <string name="repeat_song">Errepikatu uneko abestia</string>

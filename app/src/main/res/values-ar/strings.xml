@@ -3,7 +3,6 @@
     <string name="app_launcher_name">مشغل الموسيقى</string>
     <string name="playlist_empty">قائمة التشغيل فارغة</string>
     <string name="rename_song">إعادة تسمية الأغنية</string>
-    <string name="rename_song_error">لقد حصل خطأ خلال إعادة التسمية</string>
     <string name="rename_song_empty">الرجاء ملئ جميع الخانات</string>
     <string name="repeat_off">إيقاف التكرار</string>
     <string name="repeat_song">كرر الأغنية الحالية</string>

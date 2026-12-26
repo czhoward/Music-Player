@@ -3,7 +3,6 @@
     <string name="app_launcher_name">Lecteur de musique</string>
     <string name="playlist_empty">Votre liste de lecture est vide</string>
     <string name="rename_song">Renommer la chanson</string>
-    <string name="rename_song_error">Une erreur s\'est produite pendant le renommage</string>
     <string name="rename_song_empty">Veuillez remplir tous les champs</string>
     <string name="repeat_off">Répétition désactivée</string>
     <string name="repeat_song">Répéter la chanson en cours</string>

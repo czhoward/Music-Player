@@ -3,7 +3,6 @@
     <string name="app_launcher_name">Pemutar Musik</string>
     <string name="playlist_empty">Daftar putar anda kosong</string>
     <string name="rename_song">Ubah nama lagu</string>
-    <string name="rename_song_error">Terjadi kesalahan saat mengubah nama</string>
     <string name="rename_song_empty">Silakan isi semua ruas</string>
     <string name="repeat_off">Ulangi dimatikan</string>
     <string name="repeat_song">Ulangi lagi ini</string>

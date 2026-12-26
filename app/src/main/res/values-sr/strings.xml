@@ -3,7 +3,6 @@
     <string name="app_launcher_name">Музички плејер</string>
     <string name="playlist_empty">Ваша листа за репродукцију је празна</string>
     <string name="rename_song">Преименуј песму</string>
-    <string name="rename_song_error">Дошло је до грешке приликом преименовања</string>
     <string name="rename_song_empty">Молимо Вас да попуните сва поља</string>
     <string name="repeat_off">Поновите искључено</string>
     <string name="repeat_song">Поновите тренутну песму</string>
